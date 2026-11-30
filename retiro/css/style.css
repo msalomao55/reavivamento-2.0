@@ -1,0 +1,102 @@
+/* Design System Geração ID: tokens */
+:root{
+  --bg:#241711; --earth:#6F4B32; --linen:#E5DFD5;
+  --gold:#C4933F; --amber:#D98218; --marian:#19183B;
+  --ivory:#F4F1EA; --coal:#1C1613;
+  --serif:"Playfair Display",Georgia,serif;
+  --script:"Alex Brush","Great Vibes",cursive;
+  --cond:"Barlow Condensed","Roboto Condensed",Arial Narrow,sans-serif;
+  --safe-x:clamp(20px,5vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ivory);font-family:var(--serif);line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh;position:relative}
+/* grão 8–15% sobre toda a arte */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.11;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* Cabeçalho */
+.hero{position:relative;overflow:hidden;text-align:center;padding:36px var(--safe-x) 0;
+  background:radial-gradient(120% 70% at 100% 0%,rgba(217,130,24,.38),transparent 55%),linear-gradient(180deg,#2c1d15,var(--bg))}
+.hero::before{content:"";position:absolute;top:-10%;right:-8%;width:46%;height:120%;transform:rotate(24deg);
+  background:linear-gradient(90deg,transparent,rgba(217,130,24,.22),transparent);filter:blur(18px);pointer-events:none}
+.logos{display:flex;justify-content:center;align-items:center;gap:22px;position:relative}
+.logos img{height:54px;width:auto}
+.logos img+i+img{height:64px}
+.logos i{width:1px;height:46px;background:var(--gold);opacity:.7}
+.eyebrow{font-family:var(--cond);font-weight:600;letter-spacing:.38em;color:var(--amber);font-size:1.05rem;margin-top:34px;display:flex;align-items:center;gap:16px;justify-content:center;text-transform:uppercase}
+.eyebrow::before,.eyebrow::after{content:"";height:1px;width:min(18vw,120px);background:var(--gold);opacity:.6}
+h1{font-weight:600;font-size:clamp(2.1rem,8.2vw,4.6rem);letter-spacing:.04em;line-height:1.05;margin-top:8px;text-transform:uppercase;position:relative}
+.arte{display:block;margin:0 auto;width:min(92vw,560px);height:auto;position:relative;
+  -webkit-mask-image:radial-gradient(ellipse 60% 56% at 50% 47%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 60% 56% at 50% 47%,#000 64%,transparent 100%)}
+.ref{font-family:var(--script);font-size:2.3rem;color:var(--gold);line-height:1;margin-top:-6px;position:relative}
+.servico{font-family:var(--cond);font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin:18px auto 0;padding-bottom:30px;position:relative;font-size:1.2rem}
+.servico b{display:block;font-weight:600;font-size:1.55rem;color:var(--ivory)}
+.servico span{color:#d8cdbd;font-size:1rem;letter-spacing:.1em}
+
+/* Navegação por dia */
+.tabs{position:sticky;top:0;z-index:20;background:rgba(36,23,17,.94);backdrop-filter:blur(8px);border-top:1px solid rgba(196,147,63,.5);border-bottom:1px solid rgba(196,147,63,.5)}
+.tabs div{max-width:820px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px var(--safe-x)}
+.tab{font-family:var(--cond);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:1.1rem;background:none;color:var(--ivory);border:1px solid transparent;padding:8px 26px;cursor:pointer;opacity:.7}
+.tab[aria-selected=true]{opacity:1;border-color:var(--gold);color:var(--gold)}
+.tab:hover{opacity:1}
+
+/* Cronograma */
+main{max-width:820px;margin:0 auto;padding:42px var(--safe-x) 20px}
+.dia-titulo{text-align:center;margin-bottom:34px}
+.dia-titulo h2{font-family:var(--script);font-weight:400;font-size:clamp(3rem,10vw,4.4rem);color:var(--gold);line-height:1}
+.dia-titulo p{font-family:var(--cond);letter-spacing:.16em;text-transform:uppercase;color:#d8cdbd;font-size:1.05rem}
+.linha{position:relative;padding-left:0}
+.linha::before{content:"";position:absolute;left:86px;top:6px;bottom:6px;width:1px;background:linear-gradient(var(--gold),rgba(196,147,63,.25))}
+.item{display:grid;grid-template-columns:72px 1fr;gap:0 34px;padding:0 0 30px;position:relative}
+.hora{font-family:var(--cond);font-weight:600;font-size:1.45rem;letter-spacing:.04em;color:var(--ivory);text-align:right;line-height:1.5}
+.item::before{content:"";position:absolute;left:81px;top:11px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--gold)}
+.item.destaque::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 5px rgba(217,130,24,.2)}
+.item.agora::before{background:#ffd27a;box-shadow:0 0 0 6px rgba(255,210,122,.3)}
+.item.sem-hora .hora{visibility:hidden}
+.item h3{font-weight:600;font-size:1.3rem;line-height:1.35}
+.item.destaque h3{color:#f6dca4}
+.agora-tag{font-family:var(--cond);letter-spacing:.18em;font-size:.82rem;text-transform:uppercase;background:var(--amber);color:var(--coal);padding:1px 8px;margin-left:10px;vertical-align:middle;font-weight:700}
+.quem{font-family:var(--cond);font-size:1.05rem;letter-spacing:.06em;color:var(--amber);margin-top:2px}
+.tarefas{list-style:none;padding:0;margin-top:8px;color:#e2d8c8;font-size:1.02rem}
+.tarefas li{padding-left:18px;position:relative;margin-bottom:2px}
+.tarefas li::before{content:"";position:absolute;left:0;top:.8em;width:7px;height:1px;background:var(--gold)}
+.nota{font-style:italic;color:#c9bca8;margin-top:6px;font-size:.98rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font-family:var(--cond);letter-spacing:.06em;font-size:.98rem;border:1px solid rgba(196,147,63,.55);padding:1px 10px;color:#e8d9bb}
+.chip.pend{border-style:dashed;color:#b9a88c;opacity:.85}
+
+/* Discernimento interativo */
+.mais{margin-top:12px;display:inline-flex;align-items:center;gap:10px;background:none;border:0;color:var(--gold);cursor:pointer;font-family:var(--cond);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:1.02rem;padding:4px 0}
+.mais .sinal{width:28px;height:28px;border:1px solid var(--gold);border-radius:50%;position:relative;transition:transform .35s,background .2s}
+.mais .sinal::before,.mais .sinal::after{content:"";position:absolute;left:50%;top:50%;background:currentColor;transform:translate(-50%,-50%)}
+.mais .sinal::before{width:12px;height:1.5px}
+.mais .sinal::after{width:1.5px;height:12px;transition:opacity .2s}
+.mais:hover .sinal{background:rgba(196,147,63,.18)}
+.item.aberto .sinal{transform:rotate(180deg)}
+.item.aberto .sinal::after{opacity:0}
+.painel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.item.aberto .painel{grid-template-rows:1fr}
+.painel>div{overflow:hidden}
+.disc{margin-top:14px;padding:22px 24px 8px;border-left:2px solid var(--gold);background:linear-gradient(90deg,rgba(111,75,50,.38),rgba(111,75,50,.08))}
+.disc h4{margin-bottom:6px;font-family:var(--script);font-weight:400;font-size:2.1rem;color:var(--gold);line-height:1.1}
+.disc .pal{font-family:var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-size:1rem;margin:4px 0 14px}
+.disc p{margin-bottom:1em;font-size:1.04rem;max-width:68ch;color:#efe8db}
+.disc .mus{font-family:var(--cond);letter-spacing:.06em;color:#d8cdbd;margin-bottom:16px;font-size:1.05rem}
+
+footer{max-width:820px;margin:20px auto 0;padding:34px var(--safe-x) 60px;text-align:center;border-top:1px solid rgba(196,147,63,.4)}
+footer .logos img{height:50px}
+footer p{font-family:var(--cond);letter-spacing:.1em;text-transform:uppercase;color:#bfb29d;font-size:.95rem;margin-top:16px}
+.erro{margin:40px;padding:20px;border:1px solid var(--amber);font-family:var(--cond);font-size:1.2rem}
+
+@media(max-width:560px){
+  .linha::before{left:5px}
+  .item{grid-template-columns:1fr;padding-left:28px}
+  .item::before{left:0}
+  .hora{text-align:left;font-size:1.2rem;color:var(--gold)}
+  .item.sem-hora .hora{display:none}
+  .disc{padding:18px 16px 4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#241711">
+<title>Cronograma · Retiro de Reavivamento 2.0 · Geração ID</title>
+<link rel="icon" href="assets/logo-id.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Barlow+Condensed:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="logos">
+    <img src="assets/logo-id.png" alt="Geração ID">
+    <i></i>
+    <img src="assets/logo-paroquia.png" alt="Paróquia São Paulo Apóstolo">
+  </div>
+  <p class="eyebrow">Retiro de</p>
+  <h1 id="titulo">Reavivamento 2.0</h1>
+  <img class="arte" src="assets/talhas.jpg" alt="Enchei as talhas de água: três talhas de barro sob um feixe de luz">
+  <p class="ref" id="ref"></p>
+  <p class="servico" id="servico"></p>
+</header>
+
+<nav class="tabs" aria-label="Dias do retiro"><div role="tablist" id="tabs"></div></nav>
+<main id="app" aria-live="polite"></main>
+
+<footer>
+  <div class="logos"><img src="assets/logo-id.png" alt="Geração ID"><i></i><img src="assets/logo-paroquia.png" alt="Paróquia São Paulo Apóstolo"></div>
+  <p>Uso exclusivo dos servos · não compartilhar com os participantes</p>
+  <p id="atualizado"></p>
+</footer>
+
+<script src="data/retiro.js"></script>
+<script>
+(function(){
+  var app=document.getElementById('app');
+  var D=window.RETIRO;
+  if(!D||!D.dias){app.innerHTML='<div class="erro">Não foi possível carregar o conteúdo. Confira o arquivo data/retiro.js: provavelmente falta uma vírgula, aspas ou chave.</div>';return;}
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var $=function(id){return document.getElementById(id)};
+  $('ref').textContent=D.versiculo||'';
+  $('servico').innerHTML='<b>'+esc(D.datas)+'</b>'+esc(D.local)+'<br><span>'+esc(D.endereco)+'</span>';
+  if(D.atualizadoEm)$('atualizado').textContent='Atualizado em '+D.atualizadoEm;
+
+  // minutos a partir de "14h00"
+  var min=function(h){var m=/(\d{1,2})h(\d{2})?/.exec(h||'');return m?(+m[1])*60+(+m[2]||0):null};
+  function agoraIdx(dia){
+    var iso=D.diasISO&&D.diasISO[dia.id],n=new Date();
+    var hoje=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+    if(!iso||iso!==hoje)return -1;
+    var now=n.getHours()*60+n.getMinutes(),idx=-1;
+    dia.itens.forEach(function(it,i){var m=min(it.hora);if(m!==null&&m<=now)idx=i;});
+    return idx;
+  }
+  function itemHTML(it,i,ag){
+    var cls='item'+(it.destaque?' destaque':'')+(it.hora?'':' sem-hora')+(ag===i?' agora':'');
+    var h='<article class="'+cls+'"><div class="hora">'+esc(it.hora)+'</div><div>';
+    h+='<h3>'+esc(it.titulo)+(ag===i?'<span class="agora-tag">agora</span>':'')+'</h3>';
+    if(it.quem)h+='<p class="quem">'+esc(it.quem)+'</p>';
+    if(it.tarefas)h+='<ul class="tarefas">'+it.tarefas.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul>';
+    if(it.nota)h+='<p class="nota">'+esc(it.nota)+'</p>';
+    var chips='';
+    if(it.palavra)chips+='<span class="chip">'+esc(it.palavra)+'</span>';
+    if(it.musica)chips+=it.musica.toLowerCase()==='a definir'?'<span class="chip pend">Música: a definir</span>':'<span class="chip">♪ '+esc(it.musica)+'</span>';
+    if(chips)h+='<div class="chips">'+chips+'</div>';
+    var d=it.discernimento;
+    if(d){
+      var pid='disc-'+i;
+      h+='<button class="mais" aria-expanded="false" aria-controls="'+pid+'"><span class="sinal"></span>Discernimento</button>';
+      h+='<div class="painel" id="'+pid+'"><div><div class="disc"><h4>'+esc(d.titulo)+'</h4>';
+      if(d.palavra)h+='<p class="pal">Palavra: '+esc(d.palavra)+'</p>';
+      h+=d.paragrafos.map(function(p){return'<p>'+esc(p)+'</p>'}).join('');
+      h+='</div></div></div>';
+    }
+    return h+'</div></article>';
+  }
+  function show(id,push){
+    var dia=D.dias.filter(function(x){return x.id===id})[0]||D.dias[0];
+    Array.prototype.forEach.call($('tabs').children,function(b){b.setAttribute('aria-selected',b.dataset.id===dia.id)});
+    var ag=agoraIdx(dia);
+    app.innerHTML='<div class="dia-titulo"><h2>'+esc(dia.nome)+'</h2>'+(dia.lema?'<p>'+esc(dia.lema)+'</p>':'')+'</div><div class="linha">'+dia.itens.map(function(it,i){return itemHTML(it,i,ag)}).join('')+'</div>';
+    if(push)history.replaceState(null,'','#'+dia.id);
+    Array.prototype.forEach.call(app.querySelectorAll('.mais'),bind);
+    if(ag>-1){var el=app.querySelectorAll('.item')[ag];if(el&&!push)setTimeout(function(){el.scrollIntoView({block:'center'})},200);}
+  }
+  // clique fixa o painel; passar o mouse abre (somente em dispositivos com cursor)
+  function bind(btn){
+    var item=btn.closest('.item'),fixo=false,can=window.matchMedia('(hover:hover)').matches;
+    var set=function(o){item.classList.toggle('aberto',o);btn.setAttribute('aria-expanded',o)};
+    btn.addEventListener('click',function(){fixo=!fixo;set(fixo)});
+    if(can){
+      btn.addEventListener('mouseenter',function(){set(true)});
+      item.addEventListener('mouseleave',function(){if(!fixo)set(false)});
+    }
+  }
+  D.dias.forEach(function(d){
+    var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.dataset.id=d.id;b.textContent=d.nome;
+    b.onclick=function(){show(d.id,true);window.scrollTo({top:document.querySelector('.tabs').offsetTop-1})};
+    $('tabs').appendChild(b);
+  });
+  var hash=location.hash.slice(1),inicio=D.dias[0].id,hoje=new Date().toISOString().slice(0,10);
+  D.dias.forEach(function(d){if(D.diasISO&&hoje>=D.diasISO[d.id])inicio=d.id});
+  show(D.dias.some(function(d){return d.id===hash})?hash:inicio,false);
+  addEventListener('hashchange',function(){var h=location.hash.slice(1);if(D.dias.some(function(d){return d.id===h}))show(h,false)});
+})();
+</script>
+</body>
+</html>
