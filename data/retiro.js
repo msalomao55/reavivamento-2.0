@@ -15,15 +15,34 @@ window.RETIRO = {
   datas: "09 e 10 de janeiro",
   local: "Capela São Sebastião",
   endereco: "Rod. Margarida da Graça Martins – Caiubi",
-  atualizadoEm: "29/11/2026",
+  atualizadoEm: "02/12/2026",
   // datas reais para o destaque do "agora" (ano-mês-dia)
   diasISO: { sabado: "2027-01-09", domingo: "2027-01-10" },
+
+  // Discernimento geral da intercessão (aba fixa no topo, antes de Sábado e Domingo)
+  discernimento: {
+    rotulo: "Discernimento",
+    titulo: "Discernimento da intercessão",
+    tema: "Enchei as talhas de água (Jo 2,7)",
+    passagens: ["Jo 3,1-8", "Ag 1,1-14", "1Pd 2,4-10", "Jo 2,1-11"],
+    paragrafos: [
+      "Há alguns anos vemos um esfriamento e uma desarmonia dentro do Geração ID. Desde a coordenação geral até os servos e participantes, não estamos em sintonia. Nos últimos meses, a cada sábado à noite (momento em que nos reunimos para realizar o grupo de jovens e adorar Jesus Eucarístico), é notável que a situação está cada vez mais grave. Nós, servos e participantes, estamos apáticos para louvar ao Senhor, desanimados para pedir a intercessão de Nossa Senhora e clamar ao Espírito Santo, desatentos à Palavra durante a pregação e, alguns de nós, até com falta de reverência a Jesus Eucarístico durante a adoração. É uma situação realmente triste e constrangedora. Vemos essa realidade em um grupo que gera vida: vocações matrimoniais, famílias, seminaristas, irmão aspirante à vida religiosa, conversões e busca pela santidade; um grupo que sempre foi marcado pela autenticidade, por trazer a alegria de ser de Deus ao ambiente em que se encontra, pela amizade entre os membros e com outros grupos, pela adoração e entrega a Jesus Eucarístico. Deus não quer que um grupo tão frutuoso termine assim.",
+      "De fato, estamos vivendo um momento de provação: Deus está podando o Geração ID para que possa render-Lhe os frutos devidos. Chegamos a tal ponto não porque deixamos de fazer, de agir, mas justamente por não agirmos conforme a vontade de Deus. Ele nos diz para ir ao caminho A e vamos para o B. E isso se reflete na comunicação entre nós, servos, onde há uma grande confusão, que está gerando novamente uma divisão.",
+      "Diante disso, não há como não nos recordarmos da origem do ID: nascemos de uma divisão, que foi desfeita por meio da oração e do mover de Deus, para então nascer o Geração ID – Identidade de Cristo. Dois grupos existiam e foi preciso que ambos morressem para que a união entre os jovens retornasse. Onde há divisão, quem reina é o maligno. E, infelizmente, nos esquecemos disso. É evidente que nós, membros e servos, temos a nossa parcela de culpa, mas também é nítido que muitas situações têm o dedo do maligno e estão sendo causadas por ele. Precisamos relembrar a nossa história para trazer à memória quem somos e quem não devemos ser.",
+      "Hoje, o que nos dá esperança é ouvir a voz do Senhor durante as intercessões e por meio das moções nas pessoas, de dentro e de fora do grupo, que se encaminham para o mesmo ponto: precisamos retornar à essência do Geração ID. Nós nos perdemos ao longo do caminho e, se nada for feito, se não ouvirmos e obedecermos à voz do Senhor, o destino certo parece ser a morte do ID. Também nos conforta o coração ouvir d’Ele que tudo isso está sendo permitido para que Ele tire disso um bem muito maior, pois tudo concorre para o bem dos que amam a Deus. Ele deseja que nós, jovens, tenhamos um coração abrasado, cheio do amor pelo qual Ele nos amou, para transbordarmos de amor por meio da alegria.",
+      "Durante as intercessões para este retiro, Jesus nos mostrou que precisamos reconhecer a necessidade de nascer de novo (Jo 3,1-8). Não se trata de um novo grupo de jovens, como há dez anos: o próprio Geração ID precisa renascer, com cada um de nós, servos, admitindo essa necessidade e reconhecendo o que precisa morrer em si mesmo para que Deus reine e cesse toda confusão e divisão. Assim, o grupo dará ainda mais frutos a Deus. A semente precisa morrer para que a árvore cresça e gere os frutos no tempo devido.",
+      "Ele também nos comunicou que precisamos reconstruir o templo, começando pela humildade, reconhecendo a nossa dependência de Deus e os nossos pecados. Com generosidade, devemos colocar os nossos dons à sua disposição para, então, juntos e num mesmo propósito, levantar a Casa do Senhor. Não há como construir o Templo de Deus sendo negligentes e não reconhecendo a necessidade de reconstruir: precisamos sair do comodismo para enxergar e buscar a vontade de Deus com força e verdade (Ag 1,1-14).",
+      "Para retomar a essência, precisamos relembrar de onde viemos e como o Senhor nos chamou, recordar o seu grande amor por nós: Ele nos retirou das trevas e nos chamou à sua luz maravilhosa para proclamarmos os seus grandes feitos (1Pd 2,4-10). Precisamos encher as talhas – fazer a nossa parte – para que o Senhor realize o milagre, ou seja, anunciar o Senhor para que Deus converta os corações dos jovens e salve as suas almas."
+    ],
+    // frase final em destaque (continuação do último parágrafo)
+    fecho: "Deus quer derramar um vinho novo, uma graça mais abundante do que a primeira (Jo 2,1-11)."
+  },
 
   dias: [
     {
       id: "sabado",
       nome: "Sábado",
-      lema: "Morrer e nascer de novo para gerar frutos",
+      lema: "",
       itens: [
         { hora: "14h00", titulo: "Check-in",
           tarefas: ["Coletamos os celulares", "Acolhemos os jovens", "Direcionamos para acomodar as bagagens nos quartos", "Direcionamos para o auditório"] },
@@ -103,7 +122,7 @@ window.RETIRO = {
 
         { hora: "20h30", titulo: "Jantar especial",
           tarefas: ["Banho", "Dormir"],
-          nota: "Sugestão: pizza e som ambiente." },
+          nota: "Sugestão: pizza da Corpus Christi e som ambiente." },
 
         { hora: "22h00", titulo: "Encerramento" }
       ]
@@ -112,7 +131,7 @@ window.RETIRO = {
     {
       id: "domingo",
       nome: "Domingo",
-      lema: "Retorne a essência e encha as talhas de água",
+      lema: "Ressurreição, valorização e reavivamento",
       itens: [
         { hora: "06h00", titulo: "Despertar" },
         { hora: "07h00", titulo: "Café da manhã" },
@@ -136,7 +155,7 @@ window.RETIRO = {
             ]
           } },
 
-        { hora: "10h00", titulo: "2ª Pregação: Enchei as Talhas de Água", destaque: true,
+        { hora: "10h00", titulo: "2ª Pregação: Salvar almas", destaque: true,
           tarefas: ["Louvor", "Momento do Espírito Santo", "Pregação"],
           palavra: "Jo 2,1-11",
           musica: "A definir",

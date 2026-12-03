@@ -79,7 +79,19 @@
     }
     return h+'</div></article>';
   }
+  var G=D.discernimento;
+  var valido=function(id){return(G&&id==='discernimento')||D.dias.some(function(d){return d.id===id})};
+  function geral(push){
+    Array.prototype.forEach.call($('tabs').children,function(b){b.setAttribute('aria-selected',b.dataset.id==='discernimento')});
+    var h='<div class="dia-titulo"><h2>'+esc(G.titulo)+'</h2><p>'+esc(G.tema)+'</p></div>';
+    h+='<div class="passagens">'+G.passagens.map(function(x){return'<span class="chip">'+esc(x)+'</span>'}).join('')+'</div>';
+    h+='<article class="geral">'+G.paragrafos.map(function(t){return'<p>'+esc(t)+'</p>'}).join('');
+    if(G.fecho)h+='<p class="fecho">'+esc(G.fecho)+'</p>';
+    app.innerHTML=h+'</article>';
+    if(push)history.replaceState(null,'','#discernimento');
+  }
   function show(id,push){
+    if(G&&id==='discernimento')return geral(push);
     var dia=D.dias.filter(function(x){return x.id===id})[0]||D.dias[0];
     Array.prototype.forEach.call($('tabs').children,function(b){b.setAttribute('aria-selected',b.dataset.id===dia.id)});
     var ag=agoraIdx(dia);
@@ -98,15 +110,15 @@
       item.addEventListener('mouseleave',function(){if(!fixo)set(false)});
     }
   }
-  D.dias.forEach(function(d){
+  (G?[{id:'discernimento',nome:G.rotulo||'Discernimento'}]:[]).concat(D.dias).forEach(function(d){
     var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.dataset.id=d.id;b.textContent=d.nome;
     b.onclick=function(){show(d.id,true);window.scrollTo({top:document.querySelector('.tabs').offsetTop-1})};
     $('tabs').appendChild(b);
   });
   var hash=location.hash.slice(1),inicio=D.dias[0].id,hoje=new Date().toISOString().slice(0,10);
   D.dias.forEach(function(d){if(D.diasISO&&hoje>=D.diasISO[d.id])inicio=d.id});
-  show(D.dias.some(function(d){return d.id===hash})?hash:inicio,false);
-  addEventListener('hashchange',function(){var h=location.hash.slice(1);if(D.dias.some(function(d){return d.id===h}))show(h,false)});
+  show(valido(hash)?hash:inicio,false);
+  addEventListener('hashchange',function(){var h=location.hash.slice(1);if(valido(h))show(h,false)});
 })();
 </script>
 </body>
