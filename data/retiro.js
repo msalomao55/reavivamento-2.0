@@ -10,20 +10,20 @@
    ============================================================ */
 window.RETIRO = {
   titulo: "Retiro de Reavivamento 2.0",
-  tema: "Enchei as talhas de água",
+  tema: "Enchei as talhas",
   versiculo: "Jo 2,7",
-  datas: "09 e 10 de janeiro",
+  datas: "23 e 24 de janeiro",
   local: "Capela São Sebastião",
-  endereco: "Rod. Margarida da Graça Martins – Caiubi",
-  atualizadoEm: "02/12/2026",
+  endereco: "Rod. Margarida da Graça Martins – Caiubi · Santa Bárbara d’Oeste/SP",
+  atualizadoEm: "22/12/2026",
   // datas reais para o destaque do "agora" (ano-mês-dia)
-  diasISO: { sabado: "2027-01-09", domingo: "2027-01-10" },
+  diasISO: { sabado: "2027-01-23", domingo: "2027-01-24" },
 
   // Discernimento geral da intercessão (aba fixa no topo, antes de Sábado e Domingo)
   discernimento: {
     rotulo: "Discernimento",
     titulo: "Discernimento da intercessão",
-    tema: "Enchei as talhas de água (Jo 2,7)",
+    tema: "Enchei as talhas (Jo 2,7)",
     passagens: ["Jo 3,1-8", "Ag 1,1-14", "1Pd 2,4-10", "Jo 2,1-11"],
     paragrafos: [
       "Há alguns anos vemos um esfriamento e uma desarmonia dentro do Geração ID. Desde a coordenação geral até os servos e participantes, não estamos em sintonia. Nos últimos meses, a cada sábado à noite (momento em que nos reunimos para realizar o grupo de jovens e adorar Jesus Eucarístico), é notável que a situação está cada vez mais grave. Nós, servos e participantes, estamos apáticos para louvar ao Senhor, desanimados para pedir a intercessão de Nossa Senhora e clamar ao Espírito Santo, desatentos à Palavra durante a pregação e, alguns de nós, até com falta de reverência a Jesus Eucarístico durante a adoração. É uma situação realmente triste e constrangedora. Vemos essa realidade em um grupo que gera vida: vocações matrimoniais, famílias, seminaristas, irmão aspirante à vida religiosa, conversões e busca pela santidade; um grupo que sempre foi marcado pela autenticidade, por trazer a alegria de ser de Deus ao ambiente em que se encontra, pela amizade entre os membros e com outros grupos, pela adoração e entrega a Jesus Eucarístico. Deus não quer que um grupo tão frutuoso termine assim.",
@@ -38,11 +38,38 @@ window.RETIRO = {
     fecho: "Deus quer derramar um vinho novo, uma graça mais abundante do que a primeira (Jo 2,1-11)."
   },
 
+  // Aba "Responsáveis": área, quem cuida ("A definir" gera etiqueta) e tarefas
+  responsaveis: {
+    rotulo: "Responsáveis",
+    titulo: "Responsáveis",
+    tema: "Áreas e tarefas do retiro",
+    areas: [
+      { area: "Pregadores", quem: "Matheus", tarefas: ["Definir pregadores", "Convidar pregadores"] },
+      { area: "Música", quem: "Kelly", tarefas: ["Convidar"] },
+      { area: "Cozinha", quem: "Marlene", tarefas: ["Definir cardápio", "Definir equipe"] },
+      { area: "Compras do mercado", quem: "Márcio e Rayssa", tarefas: ["Realizar orçamento", "Realizar compras", "Doações, se possível (Vicentinos)"] },
+      { area: "Lava-pés", quem: "A definir", tarefas: ["Pegar emprestado jarra, bacia e toalhas para o momento do lava-pés", "Preparar o ambiente para o lava-pés"] },
+      { area: "Liturgia", quem: "Célia e Evandro", tarefas: ["Ver o que precisa para a missa", "Preparar o ambiente para a missa", "Paramentos", "Preparar o ambiente para a adoração"] },
+      { area: "Limpeza", quem: "A definir", tarefas: ["Organizar a equipe de limpeza (banheiros, sala de palestras, quartos, refeitório)", "Organizar o cronograma"] },
+      { area: "Lembrancinha", quem: "Nathi e Keila", tarefas: ["Ideias", "Orçamento", "Realizar a compra", "Preparar", "Entregar"] },
+      { area: "Caixão", quem: "Sandrinha", tarefas: ["Solicitar empréstimo"] },
+      { area: "Decoração", quem: "Nathi e Keila", tarefas: ["Ideias", "Orçamento", "Realizar"] },
+      { area: "Acolhida", quem: "Paulo", tarefas: ["Check-in", "Pegar os celulares", "Alegria", "Orçar saquinhos e etiquetas", "Separar caixa para guardar os celulares", "Organizar a acolhida do café da manhã no domingo"] },
+      { area: "Som", quem: "A definir", tarefas: ["Ver o que precisa para realizar o retiro na Capela São Sebastião", "Levar equipamento, se precisar (acreditamos que não, mas é bom confirmar)", "Montar", "Cuidar do som"] },
+      { area: "Intercessão", quem: "Almerinda", tarefas: ["Convidar Intercessores Shalom", "Organizar a escala"] },
+      { area: "Convidar servos", quem: "Kel e Ma", tarefas: ["Fazer a lista de servos", "Realizar o convite", "Montar o grupo", "Passar recados e lembretes", "Confirmar presença até 08/01"] },
+      { area: "Agenda do padre", quem: "Sandrinha", tarefas: ["Organizar a agenda do padre para a missa", "Organizar a agenda do Padre Ênio para o momento do caixão", "Convidar o Padre Rodrigo"] },
+      { area: "Aluguel da casa de retiro", quem: "Sandrinha", tarefas: ["Agendar", "Ser o canal de informação sobre a casa de retiro"] },
+      { area: "Sentinela", quem: "Kelly", tarefas: ["Definir a equipe", "Definir o sub-responsável"] }
+    ]
+  },
+
   dias: [
     {
       id: "sabado",
       nome: "Sábado",
       lema: "",
+      palavras: ["Reconhecimento", "Ruínas", "Perdão"],
       itens: [
         { hora: "14h00", titulo: "Check-in",
           tarefas: ["Coletamos os celulares", "Acolhemos os jovens", "Direcionamos para acomodar as bagagens nos quartos", "Direcionamos para o auditório"] },

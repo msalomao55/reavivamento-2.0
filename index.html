@@ -21,7 +21,7 @@
   </div>
   <p class="eyebrow">Retiro de</p>
   <h1 id="titulo">Reavivamento 2.0</h1>
-  <img class="arte" src="assets/talhas.jpg" alt="Enchei as talhas de água: três talhas de barro sob um feixe de luz">
+  <img class="arte" src="assets/talhas.jpg" alt="Enchei as talhas: três talhas de barro sob um feixe de luz">
   <p class="ref" id="ref"></p>
   <p class="servico" id="servico"></p>
 </header>
@@ -80,7 +80,7 @@
     return h+'</div></article>';
   }
   var G=D.discernimento;
-  var valido=function(id){return(G&&id==='discernimento')||D.dias.some(function(d){return d.id===id})};
+  var valido=function(id){return(G&&id==='discernimento')||(D.responsaveis&&id==='responsaveis')||D.dias.some(function(d){return d.id===id})};
   function geral(push){
     Array.prototype.forEach.call($('tabs').children,function(b){b.setAttribute('aria-selected',b.dataset.id==='discernimento')});
     var h='<div class="dia-titulo"><h2>'+esc(G.titulo)+'</h2><p>'+esc(G.tema)+'</p></div>';
@@ -90,12 +90,42 @@
     app.innerHTML=h+'</article>';
     if(push)history.replaceState(null,'','#discernimento');
   }
-  function show(id,push){
+  var R=D.responsaveis;
+  function resp(push){
+    Array.prototype.forEach.call($('tabs').children,function(b){b.setAttribute('aria-selected',b.dataset.id==='responsaveis')});
+    var h='<div class="dia-titulo"><h2>'+esc(R.titulo)+'</h2><p>'+esc(R.tema)+'</p></div>';
+    h+='<button class="mais todos" data-todos="1"><span class="sinal"></span><span>Expandir tudo</span></button><div class="areas">';
+    h+=R.areas.map(function(a,i){
+      var pend=/definir/i.test(a.quem||'');
+      return'<article class="area"><button class="area-btn" aria-expanded="false" aria-controls="area-'+i+'"><h3>'+esc(a.area)+'</h3><span class="quem'+(pend?' pend':'')+'">'+esc(a.quem)+'</span><span class="sinal"></span></button>'
+        +'<div class="painel" id="area-'+i+'"><div><div class="disc"><ul class="tarefas">'+a.tarefas.map(function(t){return'<li>'+esc(t)+'</li>'}).join('')+'</ul></div></div></div></article>';
+    }).join('')+'</div>';
+    app.innerHTML=h;
+    var as=app.querySelectorAll('.area');
+    Array.prototype.forEach.call(as,function(el){
+      var b=el.querySelector('.area-btn');
+      b.addEventListener('click',function(){var o=!el.classList.contains('aberto');el.classList.toggle('aberto',o);b.setAttribute('aria-expanded',o)});
+    });
+    var t=app.querySelector('[data-todos]');
+    t.addEventListener('click',function(){
+      var abrir=!Array.prototype.every.call(as,function(e){return e.classList.contains('aberto')});
+      Array.prototype.forEach.call(as,function(e){e.classList.toggle('aberto',abrir);e.querySelector('.area-btn').setAttribute('aria-expanded',abrir)});
+      t.classList.toggle('aberto',abrir);t.lastChild.textContent=abrir?'Recolher tudo':'Expandir tudo';
+    });
+    if(push)history.replaceState(null,'','#responsaveis');
+  }
+  function centra(){
+    var c=$('tabs'),b=c.querySelector('[aria-selected=true]');
+    if(b&&c.scrollWidth>c.clientWidth)c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2;
+  }
+  function show(id,push){var r=_show(id,push);centra();return r}
+  function _show(id,push){
+    if(R&&id==='responsaveis')return resp(push);
     if(G&&id==='discernimento')return geral(push);
     var dia=D.dias.filter(function(x){return x.id===id})[0]||D.dias[0];
     Array.prototype.forEach.call($('tabs').children,function(b){b.setAttribute('aria-selected',b.dataset.id===dia.id)});
     var ag=agoraIdx(dia);
-    app.innerHTML='<div class="dia-titulo"><h2>'+esc(dia.nome)+'</h2>'+(dia.lema?'<p>'+esc(dia.lema)+'</p>':'')+'</div><div class="linha">'+dia.itens.map(function(it,i){return itemHTML(it,i,ag)}).join('')+'</div>';
+    app.innerHTML='<div class="dia-titulo"><h2>'+esc(dia.nome)+'</h2>'+(dia.lema?'<p>'+esc(dia.lema)+'</p>':'')+'</div>'+(dia.palavras?'<div class="palavras" aria-label="Palavras-chave do dia">'+dia.palavras.map(function(w){return'<span>'+esc(w)+'</span>'}).join('')+'</div>':'')+'<div class="linha">'+dia.itens.map(function(it,i){return itemHTML(it,i,ag)}).join('')+'</div>';
     if(push)history.replaceState(null,'','#'+dia.id);
     Array.prototype.forEach.call(app.querySelectorAll('.mais'),bind);
     if(ag>-1){var el=app.querySelectorAll('.item')[ag];if(el&&!push)setTimeout(function(){el.scrollIntoView({block:'center'})},200);}
@@ -110,7 +140,7 @@
       item.addEventListener('mouseleave',function(){if(!fixo)set(false)});
     }
   }
-  (G?[{id:'discernimento',nome:G.rotulo||'Discernimento'}]:[]).concat(D.dias).forEach(function(d){
+  (G?[{id:'discernimento',nome:G.rotulo||'Discernimento'}]:[]).concat(D.dias,D.responsaveis?[{id:'responsaveis',nome:D.responsaveis.rotulo||'Responsáveis'}]:[]).forEach(function(d){
     var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.dataset.id=d.id;b.textContent=d.nome;
     b.onclick=function(){show(d.id,true);window.scrollTo({top:document.querySelector('.tabs').offsetTop-1})};
     $('tabs').appendChild(b);

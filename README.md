@@ -16,3 +16,9 @@ A página usa `noindex` (não aparece no Google). O link não deve ser compartil
 ## Estrutura
 - `index.html` · `css/style.css` (tokens do design system) · `data/retiro.js` (conteúdo) · `assets/`
 - O objeto `window.RETIRO` poderá virar JSON/API na plataforma de eventos.
+
+## Abas
+- **Discernimento**, **Sábado**, **Domingo**: `discernimento` e `dias` em `data/retiro.js`.
+- **Responsáveis**: bloco `responsaveis` (área, quem, tarefas). "A definir" em `quem` gera o tom apagado.
+- Palavras-chave do dia: campo `palavras` dentro do dia.
+- Arte do topo: `assets/talhas.jpg`. Data/local/título: início do `data/retiro.js`.
